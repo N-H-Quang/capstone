@@ -1,0 +1,419 @@
+@use "../utils/index" as vars;
+
+header {
+  background: vars.$color-surface;
+  border-bottom: 1px solid vars.$color-border;
+  padding: 12px 18px;
+  position: sticky;
+  top: 0;
+  z-index: 120;
+}
+
+header .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px
+}
+
+header .logo {
+  font-size: 22px;
+  font-weight: 700;
+  color: vars.$color-primary
+}
+
+.brand-area {
+  display: flex;
+  align-items: center;
+  gap: 18px
+}
+
+.main-nav ul {
+  display: flex;
+  gap: 12px;
+  list-style: none;
+  margin: 0;
+  padding: 0
+}
+
+.main-nav a {
+  color: vars.$dark;
+  text-decoration: none;
+  padding: 6px 8px;
+  border-radius: 6px;
+  font-size: 14px
+}
+
+.main-nav {
+  display: flex;
+  text-align: center;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.main-nav a:hover {
+  background: rgba(30, 144, 255, 0.08);
+  color: vars.$color-primary
+}
+
+.nav-toggle {
+  display: none;
+  border: 0;
+  background: transparent;
+  padding: 6px;
+  border-radius: 6px;
+  cursor: pointer
+}
+
+.nav-toggle .hamburger {
+  display: inline-block;
+  width: 22px;
+  height: 2px;
+  background: vars.$dark;
+  position: relative
+}
+
+.nav-toggle .hamburger::before,
+.nav-toggle .hamburger::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  width: 22px;
+  height: 2px;
+  background: vars.$dark
+}
+
+.nav-toggle .hamburger::before {
+  top: -7px
+}
+
+.nav-toggle .hamburger::after {
+  top: 7px
+}
+
+.nav-toggle {
+  flex: 0 0 auto
+}
+
+header .search-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px
+}
+
+header .search-bar input {
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid vars.$color-border;
+  min-width: 160px
+}
+
+header .search-bar button {
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid vars.$color-border;
+  background: transparent;
+  cursor: pointer
+}
+
+header .controls {
+  display: flex;
+  align-items: center;
+  gap: 10px
+}
+
+header .filter select {
+  padding: 6px;
+  border-radius: 6px;
+  border: 1px solid vars.$color-border
+}
+
+header .cart {
+  font-size: 15px;
+  cursor: pointer;
+  color: vars.$dark;
+  padding: 6px 10px;
+  border: 1px solid transparent;
+  border-radius: 6px
+}
+
+.header .cart:hover {
+  background: rgba(13, 110, 253, 0.06);
+  border-color: rgba(13, 110, 253, 0.06)
+}
+
+.cart-panel {
+  position: absolute;
+  top: 64px;
+  right: 18px;
+  width: 320px;
+  max-width: calc(100% - 40px);
+  background: vars.$color-surface;
+  color: vars.$color-text;
+  border-radius: 12px;
+  box-shadow: 0 18px 50px rgba(2, 6, 23, 0.18);
+  border: 1px solid vars.$color-border;
+  z-index: 200;
+  display: none;
+  padding: 12px;
+}
+
+@media (max-width: 1073px) {
+  header .container {
+    padding: 8px 12px;
+  }
+
+  .main-nav a {
+    font-size: 13px;
+    padding: 6px
+  }
+}
+
+@media (max-width: 768px) {
+  header .container {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px
+  }
+
+  .brand-area {
+    width: 100%;
+    justify-content: space-between
+  }
+
+  .main-nav {
+    order: 3;
+    width: 100%
+  }
+
+  .main-nav ul {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 8px
+  }
+
+  .controls {
+    order: 2;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center
+  }
+
+  .search-bar {
+    flex: 1;
+    min-width: 0
+  }
+
+  .filter {
+    flex: 0 0 auto
+  }
+
+  header .cart {
+    flex: 0 0 auto
+  }
+
+  .cart-panel {
+    position: fixed;
+    top: auto;
+    bottom: 72px;
+    right: 12px;
+    left: 12px;
+    width: auto;
+    max-width: unset
+  }
+}
+
+@media (max-width: 480px) {
+  .main-nav a {
+    font-size: 14px
+  }
+
+  header .logo {
+    font-size: 18px
+  }
+
+  header .search-bar input {
+    width: 100%;
+    padding: 8px
+  }
+}
+
+.cart-panel.open {
+  display: block;
+}
+
+.cart-panel .items {
+  max-height: 300px;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cart-panel .item {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.cart-panel .item img {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.cart-panel .item .meta {
+  flex: 1;
+}
+
+.cart-panel .item .meta .name {
+  font-weight: 700;
+  font-size: 13px;
+  color: vars.$color-text;
+}
+
+.cart-panel .item .meta .price {
+  font-size: 13px;
+  color: vars.$color-primary;
+  font-weight: 700;
+}
+
+.cart-panel .actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.cart-panel .actions button {
+  background: vars.$color-primary;
+  color: vars.$color-on-primary;
+  border: none;
+  padding: 8px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.cart-panel .empty {
+  text-align: center;
+  color: vars.$color-muted;
+  padding: 12px 6px;
+}
+
+@media (max-width: 1050px) {
+  .nav-toggle {
+    display: inline-block
+  }
+
+  header .controls {
+    display: none;
+  }
+
+  .main-nav {
+    display: none
+  }
+
+  .main-nav.is-open {
+    display: block;
+    padding: 8px 12px;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    background: vars.$color-surface;
+    box-shadow: 0 6px 20px rgba(33, 37, 41, 0.06);
+    z-index: 110
+  }
+
+  .main-nav ul {
+    flex-direction: column;
+    gap: 6px
+  }
+
+  .main-nav a {
+    display: block;
+    padding: 8px 10px;
+    border-radius: 6px
+  }
+
+  .main-nav.is-open .controls {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-top: 8px
+  }
+
+  .main-nav .controls {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 8px 12px;
+  }
+
+  .main-nav .search-bar {
+    order: 1;
+  }
+
+  .main-nav .filter {
+    order: 2;
+  }
+
+  .main-nav .cart {
+    order: 3;
+  }
+
+  header .container {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px
+  }
+
+  .brand-area {
+    width: 100%;
+    justify-content: space-between
+  }
+
+  .main-nav {
+    order: 3;
+    width: 100%
+  }
+
+  .main-nav ul {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 8px
+  }
+
+  .controls {
+    order: 2;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center
+  }
+
+  .search-bar {
+    flex: 1;
+    min-width: 0
+  }
+
+  .filter {
+    flex: 0 0 auto
+  }
+
+  header .cart {
+    flex: 0 0 auto
+  }
+
+  .cart-panel {
+    position: fixed;
+    top: auto;
+    bottom: 72px;
+    right: 12px;
+    left: 12px;
+    width: auto;
+    max-width: unset
+  }
+}

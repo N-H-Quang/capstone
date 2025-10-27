@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Capstone Project</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="container">
+            <div class="brand-area">
+                <div class="logo">Cybersoft Store</div>
+                <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false"
+                    aria-controls="main-nav">
+                    <span class="hamburger" aria-hidden="true"></span>
+                </button>
+                <nav id="main-nav" class="main-nav" aria-label="Main navigation">
+                    <ul>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">Products</a></li>
+                        <li><a href="#">About</a></li>
+                    </ul>
+                    <div class="controls">
+                        <div class="search-bar">
+                            <input type="text" placeholder="Search for products...">
+                            <button>Search</button>
+                        </div>
+                        <div class="filter">
+                            <label for="type-filter" class="sr-only">Filter by type</label>
+                            <select id="type-filter" aria-label="Filter products by type">
+                                <option value="all">All</option>
+                                <option value="iphone">iPhone</option>
+                                <option value="samsung">Samsung</option>
+                            </select>
+                        </div>
+                        <div class="cart-wrapper">
+                            <button id="cart-button" class="cart-button" aria-label="Open cart">
+                                🛒 <span id="cart-badge" class="cart-badge">0</span>
+                            </button>
+                        </div>
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <h1>Featured Products</h1>
+
+        <div class="product-grid">
+
+        </div>
+
+    </main>
+
+    <footer>
+        <div class="footer-inner">
+            <div class="credits">© 2025 Cybersoft Store</div>
+            <div class="links">
+                <a href="#">About</a>
+                <a href="#">Contact</a>
+                <a href="#">Privacy</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.js"
+        integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4=" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script type="module" src="./controller/index.js"></script>
+    <script src="main.js"></script>
+    
+    <div id="cart-panel" class="cart-panel" aria-hidden="true">
+        <div class="items" id="cart-items">
+            <div class="empty">Your cart is empty.</div>
+        </div>
+        <div class="actions">
+            <div>Total: <strong id="cart-total">$0</strong></div>
+            <button id="checkout-btn">Checkout</button>
+        </div>
+    </div>
+</body>
+
+</html>

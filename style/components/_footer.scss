@@ -1,0 +1,13 @@
+@use "../utils" as vars;
+
+footer{background:vars.$light;border-top:1px solid vars.$color-border}
+
+footer .footer-inner{max-width:1100px;margin:0 auto;padding:18px 20px;display:flex;align-items:center;justify-content:space-between}
+
+footer .credits{font-size:13px;color:vars.$color-muted}
+
+footer .links{display:flex;gap:12px}
+
+footer .links a{color:vars.$dark;text-decoration:none;font-size:13px}
+
+@media(max-width:640px){footer .footer-inner{flex-direction:column;gap:8px;text-align:center}}

@@ -1,0 +1,19 @@
+@use "../utils/index" as utils;
+
+html,body{
+  height:100%;
+}
+body{
+  margin:0;
+  font-family: utils.$font-stack;
+  background-color: utils.$color-background;
+  color: utils.$color-text;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+h1,h2,h3,h4,h5{margin:0 0 8px 0;font-weight:600;color:utils.$dark}
+h1{font-size:28px}
+h2{font-size:22px}
+
+.container{max-width:utils.$container-max-width;margin:0 auto;padding:0 16px}
